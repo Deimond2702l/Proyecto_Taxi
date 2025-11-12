@@ -1,0 +1,589 @@
+/* ======================================= */
+/* 1. ESTILOS BASE - MÁS ENERGÍA Y FLUIDEZ */
+/* ======================================= */
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+    color: #222;
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: #222;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+a:hover {
+    color: #FFC107;
+    transform: translateY(-2px);
+}
+
+/* Títulos con efecto de "destello" taxi */
+h2 {
+    margin-top: 0;
+    padding-bottom: 15px;
+    margin-bottom: 40px;
+    font-size: 2.4rem;
+    font-weight: 800;
+    color: #222;
+    text-align: center;
+    position: relative;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 5px;
+    background: linear-gradient(90deg, #FFC107, #FFD700, #FFC107);
+    border-radius: 3px;
+    box-shadow: 0 2px 8px rgba(255, 193, 7, 0.4);
+}
+
+/* ======================================= */
+/* 2. NAVEGACIÓN - MÁS DINÁMICA Y MODERNA */
+/* ======================================= */
+header.menu-taxi {
+    background: linear-gradient(135deg, #000000 0%, #333333 100%);
+    padding: 12px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 3px solid #FFC107;
+}
+
+header.menu-taxi .logo {
+    font-size: 2.6rem;
+    font-weight: 900;
+    background: linear-gradient(45deg, #FFC107, #FFD700);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+header.menu-taxi nav {
+    display: flex;
+    gap: 30px;
+}
+
+header.menu-taxi nav a {
+    color: white;
+    padding: 10px 0;
+    position: relative;
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Efecto de luz de taxi en hover */
+header.menu-taxi nav a::before {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #FFC107, #FFFFFF, #FFC107);
+    border-radius: 2px;
+    transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 0 10px rgba(255, 193, 7, 0.6);
+}
+
+header.menu-taxi nav a:hover::before {
+    width: 100%;
+}
+
+header.menu-taxi nav a:hover {
+    color: #FFC107;
+    transform: translateY(-3px);
+}
+
+.icono-menu {
+    width: 22px;
+    height: 22px;
+    margin-right: 8px;
+    vertical-align: middle;
+    filter: invert(1);
+    transition: transform 0.3s ease;
+}
+
+header.menu-taxi nav a:hover .icono-menu {
+    transform: scale(1.2) rotate(10deg);
+}
+
+/* ======================================= */
+/* 3. BANNER - MÁS DRAMÁTICO Y EN MOVIMIENTO */
+/* ======================================= */
+.banner-principal {
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                url('../img/ciudad.jpg') no-repeat center center/cover;
+    height: 500px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Efecto de luces en movimiento */
+.banner-principal::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, 
+        transparent, 
+        rgba(255, 193, 7, 0.2), 
+        transparent);
+    animation: luzMovil 6s infinite linear;
+}
+
+@keyframes luzMovil {
+    0% { left: -100%; }
+    100% { left: 100%; }
+}
+
+.titulo-banner {
+    background: rgba(0,0,0,0.8);
+    padding: 25px 70px;
+    font-size: 4rem;
+    font-weight: 900;
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 8px;
+    position: relative;
+    z-index: 2;
+    border: 4px solid #FFC107;
+    border-radius: 15px;
+    box-shadow: 0 0 30px rgba(255, 193, 7, 0.5),
+                inset 0 0 30px rgba(255, 193, 7, 0.2);
+    animation: latido 2s infinite alternate;
+    text-shadow: 0 0 20px rgba(255, 193, 7, 0.8);
+}
+
+@keyframes latido {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.05); }
+}
+
+/* ======================================= */
+/* 4. CONTENIDO PRINCIPAL - MÁS VIBRANTE */
+/* ======================================= */
+.contenido-principal {
+    padding: 60px;
+    background: white;
+    margin: 50px auto;
+    max-width: 1200px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    flex-grow: 1;
+    position: relative;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+}
+
+.contenido-principal::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, #FFC107, #FFD700, #FFC107);
+    border-radius: 17px;
+    z-index: -1;
+    opacity: 0.1;
+}
+
+footer {
+    background: linear-gradient(135deg, #000000 0%, #333333 100%);
+    color: #f8f9fa;
+    text-align: center;
+    padding: 25px;
+    font-size: 1rem;
+    border-top: 5px solid #FFC107;
+    position: relative;
+}
+
+footer::before {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, 
+        transparent, 
+        #FFC107, 
+        #FFD700, 
+        #FFC107, 
+        transparent);
+}
+
+/* ======================================= */
+/* 5. FORMULARIOS - MÁS INTERACTIVOS */
+/* ======================================= */
+.contenido-principal form {
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    border: 1px solid #f0f0f0;
+    position: relative;
+    overflow: hidden;
+}
+
+.contenido-principal form::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 5px;
+    height: 100%;
+    background: linear-gradient(180deg, #FFC107, #FFD700);
+}
+
+.contenido-principal form label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 700;
+    color: #444;
+    margin-top: 25px;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.contenido-principal form input[type="text"],
+.contenido-principal form select {
+    width: 100%;
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-size: 1.05rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    background: #fafafa;
+}
+
+.contenido-principal form input[type="text"]:focus,
+.contenido-principal form select:focus {
+    border-color: #FFC107;
+    box-shadow: 0 0 0 3px rgba(255, 193, 7, 0.2);
+    background: white;
+    transform: translateY(-2px);
+}
+
+/* Botón con efecto de "taxi en movimiento" */
+.contenido-principal form button[type="submit"] {
+    background: linear-gradient(45deg, #FFC107, #FFD700);
+    color: #222;
+    padding: 16px 35px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    font-weight: 800;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 5px 15px rgba(255, 193, 7, 0.4);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    position: relative;
+    overflow: hidden;
+}
+
+.contenido-principal form button[type="submit"]::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, 
+        transparent, 
+        rgba(255,255,255,0.4), 
+        transparent);
+    transition: left 0.5s;
+}
+
+.contenido-principal form button[type="submit"]:hover::before {
+    left: 100%;
+}
+
+.contenido-principal form button[type="submit"]:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(255, 193, 7, 0.6);
+    background: linear-gradient(45deg, #FFD700, #FFC107);
+}
+
+/* ======================================= */
+/* 6. TABLAS - MÁS DINÁMICAS Y COLORIDAS */
+/* ======================================= */
+.contenido-principal table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 40px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    background: white;
+}
+
+.contenido-principal th,
+.contenido-principal td {
+    padding: 16px 20px;
+    text-align: left;
+    transition: all 0.3s ease;
+}
+
+.contenido-principal th {
+    background: linear-gradient(135deg, #333333 0%, #000000 100%);
+    color: white;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    position: relative;
+}
+
+.contenido-principal th::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, #FFC107, #FFD700);
+}
+
+.contenido-principal tr:nth-child(even) {
+    background-color: #f8f9fa;
+}
+
+.contenido-principal tr {
+    border-bottom: 1px solid #f0f0f0;
+    transition: all 0.3s ease;
+}
+
+.contenido-principal tr:hover {
+    background-color: #fff8e1;
+    transform: scale(1.01);
+    box-shadow: 0 3px 15px rgba(255, 193, 7, 0.2);
+    cursor: pointer;
+}
+
+/* Mensajes mejorados */
+.mensaje-exito, .mensaje-error {
+    padding: 15px 25px;
+    border-radius: 8px;
+    font-weight: 600;
+    margin-bottom: 25px;
+    border-left: 6px solid;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.mensaje-exito {
+    color: #1b5e20;
+    background: linear-gradient(135deg, #e8f5e8, #c8e6c9);
+    border-color: #1b5e20;
+}
+
+.mensaje-error {
+    color: #b71c1c;
+    background: linear-gradient(135deg, #fbecec, #ffcdd2);
+    border-color: #b71c1c;
+}
+
+/* Estados más vibrantes */
+.estado-etiqueta {
+    padding: 6px 15px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    display: inline-block;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.estado-activo {
+    color: #1b5e20;
+    background: linear-gradient(135deg, #c8e6c9, #a5d6a7);
+    border: 1px solid #1b5e20;
+}
+
+.estado-inactivo {
+    color: #b71c1c;
+    background: linear-gradient(135deg, #ffcdd2, #ef9a9a);
+    border: 1px solid #b71c1c;
+}
+
+.estado-mantenimiento {
+    color: #e65100;
+    background: linear-gradient(135deg, #ffe0b2, #ffcc80);
+    border: 1px solid #e65100;
+}
+
+/* ======================================= */
+/* 7. BÚSQUEDA - MÁS INTERACTIVA */
+/* ======================================= */
+.formulario-busqueda {
+    margin-bottom: 40px;
+    padding: 20px;
+    border: 2px solid #f0f0f0;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #f8f9fa, #ffffff);
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    position: relative;
+}
+
+.formulario-busqueda::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(180deg, #FFC107, #FFD700);
+    border-radius: 2px;
+}
+
+.formulario-busqueda label {
+    font-weight: 700;
+    color: #444;
+    font-size: 1rem;
+    margin-right: 10px;
+    white-space: nowrap;
+}
+
+.formulario-busqueda input[type="text"] {
+    padding: 12px 18px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    flex-grow: 1;
+    max-width: 400px;
+    background: white;
+    transition: all 0.3s ease;
+}
+
+.formulario-busqueda input[type="text"]:focus {
+    border-color: #FFC107;
+    box-shadow: 0 0 0 3px rgba(255, 193, 7, 0.2);
+    transform: translateY(-2px);
+}
+
+/* Botones de búsqueda mejorados */
+.formulario-busqueda button[type="submit"] {
+    padding: 12px 25px;
+    background: linear-gradient(135deg, #388E3C, #4CAF50);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: all 0.3s ease;
+    box-shadow: 0 3px 10px rgba(56, 142, 60, 0.3);
+}
+
+.formulario-busqueda button[type="submit"]:hover {
+    background: linear-gradient(135deg, #2e7d32, #388E3C);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(56, 142, 60, 0.4);
+}
+
+.boton-limpiar {
+    padding: 12px 25px;
+    background: linear-gradient(135deg, #FFC107, #FFD700);
+    color: #222;
+    border: none;
+    border-radius: 8px;
+    text-decoration: none;
+    cursor: pointer;
+    font-weight: 700;
+    transition: all 0.3s ease;
+    box-shadow: 0 3px 10px rgba(255, 193, 7, 0.3);
+}
+
+.boton-limpiar:hover {
+    background: linear-gradient(135deg, #FFA000, #FFC107);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 193, 7, 0.4);
+}
+
+/* ======================================= */
+/* 8. RESPONSIVE MEJORADO */
+/* ======================================= */
+@media (max-width: 768px) {
+    header.menu-taxi {
+        flex-direction: column;
+        gap: 20px;
+        padding: 15px 20px;
+    }
+    
+    header.menu-taxi nav {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+    
+    header.menu-taxi .logo {
+        font-size: 2.2rem;
+        margin-bottom: 5px;
+    }
+
+    .contenido-principal {
+        padding: 30px 20px;
+        margin: 30px 15px;
+        border-radius: 12px;
+    }
+    
+    .formulario-busqueda {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+        padding: 25px 20px;
+    }
+    
+    .formulario-busqueda label {
+        display: block;
+        text-align: center;
+        font-size: 1.1rem;
+    }
+
+    .titulo-banner {
+        font-size: 2.8rem;
+        padding: 20px 40px;
+        letter-spacing: 4px;
+    }
+
+    h2 {
+        font-size: 2rem;
+        margin-bottom: 30px;
+    }
+}
